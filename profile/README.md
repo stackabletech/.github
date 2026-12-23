@@ -5,7 +5,7 @@ Our products are perfect for use within any Data Mesh and other environments.
 
 Currently, we support these tools amongst others:
 * Apache Airflow
-* Apache Druid
+* Apache Druid (deprecated)
 * Apache HBase
 * Apache Hadoop HDFS
 * Apache Hive Metastore
@@ -13,11 +13,13 @@ Currently, we support these tools amongst others:
 * Apache NiFi
 * Apache Spark
 * Apache Superset
+* OpenSearch
 * Trino
 * Apache ZooKeeper
 
 Here are some relevant links:
-* [Our homepage](https://www.stackable.de/en)
+* [Our homepage](https://stackable.de/en)
 * [Documentation](https://docs.stackable.tech)
+* [Hub](https://hub.stackable.tech) for operational details and release information. Also in a machine readable format via an API.
 
 Please reach out to us in case you have any questions!
