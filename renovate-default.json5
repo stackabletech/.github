@@ -41,8 +41,8 @@
     {
       "customType": "regex",
       "description": "Update _VERSION variables in Dockerfiles",
-      "fileMatch": [
-        "Dockerfile"
+      "managerFilePatterns": [
+        "/Dockerfile/"
       ],
       "matchStrings": [
         "# renovate: datasource=(?<datasource>[a-z-]+?)(?: depName=(?<depName>.+?))? packageName=(?<packageName>.+?)\\s(?:ENV|ARG) .+?_VERSION=(?<currentValue>.+?)\\s"
@@ -51,8 +51,8 @@
     {
       "customType": "regex",
       "description": "Update Python package versions in GitHub Actions workflows",
-      "fileMatch": [
-        ".github/workflows/.*\\.ya?ml"
+      "managerFilePatterns": [
+        "/.github/workflows/.*\\.ya?ml/"
       ],
       "matchStrings": [
         "pip install (?<depName>[a-zA-Z0-9-_]+)==(?<currentValue>.+?)\\n"
@@ -60,7 +60,7 @@
       "datasourceTemplate": "pypi"
     }
   ],
-  // As of today (2024-09-13) pre-commit support is in beta and needs to be enabled manually
+  // Renovate disables the pre-commit manager by default.
   // https://docs.renovatebot.com/modules/manager/pre-commit/
   "pre-commit": {
     enabled: true
