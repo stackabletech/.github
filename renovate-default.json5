@@ -38,14 +38,44 @@
     "enabled": true
   },
   "customManagers": [
+    // The next three read a comment on the line above the version:
+    //   # renovate: datasource=<datasource> packageName=<package>
     {
       "customType": "regex",
-      "description": "Update _VERSION variables in Dockerfiles",
+      "description": "Update versions",
       "managerFilePatterns": [
-        "/Dockerfile/"
+        "/\\.(ya?ml|toml|sh|nix)$/",
+        "/(Dockerfile|Makefile)[^/]*$/"
+      ],
+      // Without docker and github-release-attachments, which the next two handle.
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>crate|github-releases|github-tags|git-tags|golang-version|helm|maven|node-version|npm|pypi|rust-version)(?: depName=(?<depName>\\S+))? packageName=(?<packageName>\\S+)(?: versioning=(?<versioning>\\S+))?\\s*\\n[^\\n]*?(?::=|[:=])\\s*[\"']?(?<currentValue>[^\\s\"';]+)"
+      ]
+    },
+    {
+      "customType": "regex",
+      "description": "Update the version and the SHA-256 of a file attached to a GitHub release",
+      "managerFilePatterns": [
+        "/\\.(ya?ml|toml|sh|nix)$/",
+        "/(Dockerfile|Makefile)[^/]*$/"
+      ],
+      // The version has to be the whole tag, such as `jig-0.1.0`. With only `0.1.0`, the lookup fails.
+      // A tag with such a prefix gets no minor or major updates without its own versioning:
+      //   # renovate: datasource=... packageName=... versioning=regex:^jig-(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)$
+      // One checksum per version, within the four lines below it and with no `#` in between.
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>github-release-attachments)(?: depName=(?<depName>\\S+))? packageName=(?<packageName>\\S+)(?: versioning=(?<versioning>\\S+))?\\s*\\n[^\\n]*?(?::=|[:=])\\s*[\"']?(?<currentValue>[^\\s\"';]+)[\"']?;?[ \\t]*\\n(?:[^\\n#]*\\n){0,3}?[^\\n#]*?\\b(?<currentDigest>[a-f0-9]{64})\\b"
+      ]
+    },
+    {
+      "customType": "regex",
+      "description": "Update the tag and the digest of an image",
+      "managerFilePatterns": [
+        "/\\.(ya?ml|toml|sh|nix)$/",
+        "/(Dockerfile|Makefile)[^/]*$/"
       ],
       "matchStrings": [
-        "# renovate: datasource=(?<datasource>[a-z-]+?)(?: depName=(?<depName>.+?))? packageName=(?<packageName>.+?)\\s(?:ENV|ARG) .+?_VERSION=(?<currentValue>.+?)\\s"
+        "# renovate: datasource=(?<datasource>docker)(?: depName=(?<depName>\\S+))? packageName=(?<packageName>\\S+)(?: versioning=(?<versioning>\\S+))?\\s*\\n[^\\n]*?:(?<currentValue>\\w[\\w.-]*)@(?<currentDigest>sha256:[a-f0-9]{64})"
       ]
     },
     {
